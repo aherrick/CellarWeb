@@ -1,60 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scheme-light dark:scheme-dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Cellar - Beer Inventory</title>
     <meta name="description" content="Inventory your beers and share with others. Organize and share Collections from your Cellar. Update your Wish List and never forget the beers you're after.">
-    <meta name="theme-color" content="#547799">
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="apple-itunes-app" content="app-id=1182737198">
-    <meta property="og:title" content="Cellar">
-    <meta property="og:url" content="https://getcellar.beer/">
-    <meta property="og:image" content="https://getcellar.beer/img/cellar-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cellar - Beer Inventory">
     <meta property="og:description" content="Inventory your beers and share with others.">
-    <link rel="icon" href="img/cellar-icon.png">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">@custom-variant dark (&:where(.dark, .dark *));</style>
-    <script>document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);</script>
+    <meta property="og:url" content="https://getcellar.beer/">
+    <meta property="og:image" content="https://getcellar.beer/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cellar: Your beer cellar, organized.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="img/cellar-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="app.css">
 </head>
-<body class="border-t-8 border-[#547799] bg-gray-50 text-gray-700 dark:bg-gray-900 dark:text-gray-300">
-    <header class="relative bg-white dark:bg-gray-800">
-        <button onclick="document.documentElement.classList.toggle('dark')" aria-label="Toggle dark mode" class="absolute right-4 top-4 rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700">
-            <svg viewBox="0 0 24 24" class="size-6" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg>
-        </button>
-        <div class="mx-auto max-w-3xl px-4 py-10 text-center">
-            <img src="img/cellar-icon.png" alt="" class="mx-auto size-20 rounded-2xl">
-            <h1 class="mt-4 text-4xl font-bold text-gray-900 dark:text-white">Cellar</h1>
-            <p class="mt-1 text-gray-500 dark:text-gray-400">Beer Inventory!</p>
-            <p class="mx-auto mt-4 max-w-md">Inventory your beers and share with others. Organize and share Collections from your Cellar. Update your Wish List and never forget the beers you're after.</p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <a href="https://apps.apple.com/app/id1182737198"><img src="img/app-store.jpg" alt="Download on the App Store" class="h-12"></a>
-                <a href="https://play.google.com/store/apps/details?id=com.slaptap.cellar"><img src="img/google-play.png" alt="Get it on Google Play" class="h-12"></a>
-            </div>
+<body class="bg-zinc-100 text-zinc-900 antialiased dark:bg-black dark:text-zinc-100">
+    <header class="sticky top-0 z-10 border-b border-black/5 bg-zinc-100/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+            <a href="./" class="flex items-center gap-2.5 text-lg font-semibold"><img src="img/cellar-icon.svg" alt="" class="size-8">Cellar</a>
+            <button type="button" data-theme-toggle aria-label="Switch between light and dark mode" class="rounded-full p-2 text-zinc-500 hover:bg-black/5 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white">
+                <svg viewBox="0 0 24 24" class="size-5 dark:hidden" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg viewBox="0 0 24 24" class="hidden size-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M3.6 3.6 5 5M19 19l1.4 1.4M1.5 12h2M20.5 12h2M3.6 20.4 5 19M19 5l1.4-1.4"/></svg>
+            </button>
         </div>
     </header>
 
-    <main class="mx-auto max-w-3xl space-y-10 px-4 py-10">
-        <img src="img/screenshots/iphone/iphone-1-768.png" srcset="img/screenshots/iphone/iphone-1-384.png 384w, img/screenshots/iphone/iphone-1-768.png 768w, img/screenshots/iphone/iphone-1.png 1206w" sizes="(min-width: 640px) 384px, 320px" width="384" height="835" alt="Cellar app" class="mx-auto w-80 sm:w-96 rounded-xl border border-gray-300 shadow dark:border-gray-700">
+    <main>
+        <section class="mx-auto grid max-w-5xl items-center gap-14 px-5 pb-16 pt-12 md:grid-cols-[1fr_auto] md:pt-20">
+            <div class="text-center md:text-left">
+                <img src="img/cellar-icon.svg" alt="" class="mx-auto size-24 drop-shadow-xl md:mx-0">
+                <h1 class="mt-8 text-5xl font-bold tracking-tight text-balance sm:text-6xl">Your beer cellar, organized.</h1>
+                <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-zinc-600 md:mx-0 dark:text-zinc-400">Inventory your beers and share with others. Organize and share Collections from your Cellar. Update your Wish List and never forget the beers you're after.</p>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+                    <a href="https://apps.apple.com/app/id1182737198"><img src="img/app-store.svg" alt="Download on the App Store" class="h-12"></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.slaptap.cellar"><img src="img/google-play.svg" alt="Get it on Google Play" class="h-12"></a>
+                </div>
+            </div>
+            <img src="img/screenshots/iphone/iphone-1-768.png" srcset="img/screenshots/iphone/iphone-1-384.png 384w, img/screenshots/iphone/iphone-1-768.png 768w, img/screenshots/iphone/iphone-1.png 1206w" sizes="288px" width="384" height="835" alt="The My Cellar screen in the Cellar app"
+                 class="mx-auto w-72 rounded-[2.75rem] border-8 border-zinc-900 bg-zinc-900 shadow-2xl dark:border-zinc-800">
+        </section>
 
-        <section class="overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800">
-            <h2 class="border-b border-gray-200 px-4 py-3 font-semibold text-gray-900 dark:border-gray-700 dark:text-white">Cellar Beers by Style</h2>
-            <table class="w-full text-sm">
-                <thead class="text-left text-gray-500 dark:text-gray-400">
-                    <tr><th class="px-4 py-2">Style</th><th class="px-4 py-2 text-right">Count</th></tr>
-                </thead>
-                <tbody id="styles" class="divide-y divide-gray-100 dark:divide-gray-700"></tbody>
-            </table>
+        <section class="mx-auto grid max-w-5xl gap-4 px-5 pb-16 sm:grid-cols-3">
+            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+                <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
+                    <svg viewBox="180 180 664 664" class="size-7" fill="currentColor" aria-hidden="true"><path d="M192,371.9 Q192,345.8 218.1,332.1 Q255.5,313.6 293,301.2 L293,402 Q242.5,407.6 192,416.9 Z"/><path d="M192,443 Q242.5,433.7 293,428.1 L293,515.8 Q242.5,510.3 192,500.9 Z"/><path d="M192,527.1 Q242.5,536.4 293,541.9 L293,642.7 Q255.5,630.4 218.1,611.8 Q192,598.2 192,572 Z"/><path d="M319.1,293.3 Q444.4,259 569.7,293.3 L569.7,399.4 Q444.4,387.9 319.1,399.4 Z"/><path d="M319.1,425.5 Q444.4,414 569.7,425.5 L569.7,518.4 Q444.4,529.9 319.1,518.4 Z"/><path d="M319.1,544.5 Q444.4,556 569.7,544.5 L569.7,650.6 Q444.4,684.9 319.1,650.6 Z"/><path d="M595.8,301.2 Q633.2,313.6 670.7,332.1 Q696.8,345.8 696.8,371.9 L696.8,416.9 Q646.3,407.6 595.8,402 Z"/><path d="M595.8,428.1 Q646.3,433.7 696.8,443 L696.8,500.9 Q646.3,510.3 595.8,515.8 Z"/><path d="M595.8,541.9 Q646.3,536.4 696.8,527.1 L696.8,572 Q696.8,598.2 670.7,611.8 Q633.2,630.4 595.8,642.7 Z"/><path d="M731.9,419.9 H747.9 Q763.9,419.9 763.9,435.9 V508 Q763.9,524 747.9,524 H731.9 Q715.9,524 715.9,508 V435.9 Q715.9,419.9 731.9,419.9 Z M757.9,439.9 H780 Q832,439.9 832,492 V524 A26,26 0 0 1 780,524 V498 Q780,492 774,492 H757.9 Z"/><path d="M275.5,661 Q444.4,723.3 613.2,661 L635.8,732.2 Q641.1,747.8 621.9,747.8 H266.8 Q247.7,747.8 252.9,732.2 Z"/></svg>
+                </div>
+                <h2 class="mt-4 text-lg font-semibold">My Cellar</h2>
+                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Track every bottle and can with sizes, prices, dates, notes and photos. Sort it, share it or export it.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+                <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
+                    <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M12 2 22 7 12 12 2 7z"/><path d="M2 12l2.5-1.25L12 14.5l7.5-3.75L22 12l-10 5z"/><path d="M2 17l2.5-1.25L12 19.5l7.5-3.75L22 17l-10 5z"/></svg>
+                </div>
+                <h2 class="mt-4 text-lg font-semibold">Collections</h2>
+                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Organize beers from your Cellar into Collections and share each one with its own link.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+                <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
+                    <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3.1 4 7 4c2.2 0 3.7 1.1 5 2.9C13.3 5.1 14.8 4 17 4c3.9 0 6.1 4.1 4.6 7.7C19.5 16.4 12 21 12 21z"/></svg>
+                </div>
+                <h2 class="mt-4 text-lg font-semibold">Wish List</h2>
+                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Search Untappd for the beers you're after, then move them to your Cellar once you find them.</p>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-3xl px-5 pb-20">
+            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8 dark:bg-zinc-900 dark:ring-white/10">
+                <h2 class="text-xl font-semibold tracking-tight">Most-cellared styles</h2>
+                <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Beers in every Cellar, by style.</p>
+                <ol id="styles" class="mt-6 space-y-4">
+                    <li class="text-sm text-zinc-500 dark:text-zinc-400">Loading…</li>
+                </ol>
+            </div>
         </section>
     </main>
 
-    <footer class="bg-white dark:bg-gray-800">
-        <div class="mx-auto max-w-3xl space-y-4 px-4 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
-            <p>Handcrafted with love over good beer<br>
-                <a href="https://x.com/andrew_herrick" class="text-[#547799] hover:underline">@andrew_herrick</a> &amp;
-                <a href="https://x.com/devkitt" class="text-[#547799] hover:underline">@devkitt</a></p>
-            <p>Support and feedback<br><a href="mailto:hi@getcellar.beer" class="text-[#547799] hover:underline">hi@getcellar.beer</a></p>
-            <p><a href="privacypolicy.htm" class="text-[#547799] hover:underline">Privacy Policy</a></p>
-            <a href="https://untappd.com"><img src="img/powered-by-untappd.png" alt="Powered by Untappd" class="mx-auto h-10"></a>
+    <footer class="border-t border-black/5 dark:border-white/10">
+        <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+            <a href="https://untappd.com">
+                <img src="img/powered-by-untappd.png" alt="Powered by Untappd" class="h-8 dark:hidden">
+                <img src="img/powered-by-untappd-yellow.png" alt="Powered by Untappd" class="hidden h-8 dark:block">
+            </a>
+            <p>Handcrafted with love over good beer by
+                <a href="https://x.com/andrew_herrick" class="text-brand hover:underline dark:text-brand-light">@andrew_herrick</a> &amp;
+                <a href="https://x.com/devkitt" class="text-brand hover:underline dark:text-brand-light">@devkitt</a></p>
+            <p><a href="mailto:hi@getcellar.beer" class="text-brand hover:underline dark:text-brand-light">hi@getcellar.beer</a> · <a href="privacypolicy.htm" class="text-brand hover:underline dark:text-brand-light">Privacy Policy</a></p>
+            <p class="max-w-md text-xs">Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
         </div>
     </footer>
 
@@ -62,9 +103,22 @@
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
         fetch('https://cellarappapivnext.azurewebsites.net/api/cellar/GetBeerStyleCount')
-            .then(r => r.json())
-            .then(rows => styles.innerHTML = rows.map(s =>
-                `<tr><td class="px-4 py-2">${esc(s.style)}</td><td class="px-4 py-2 text-right tabular-nums">${s.count.toLocaleString()}</td></tr>`).join(''));
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(rows => {
+                const max = Math.max(...rows.map(s => s.count));
+                // Bars are decorative: each row's name and count are its text.
+                styles.innerHTML = rows.map(s => `
+                    <li>
+                        <div class="flex items-baseline justify-between gap-4 text-sm">
+                            <span class="truncate">${esc(s.style)}</span>
+                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">${s.count.toLocaleString()}</span>
+                        </div>
+                        <div class="mt-1.5 h-2 rounded-r bg-zinc-100 dark:bg-white/10" aria-hidden="true">
+                            <div class="h-2 rounded-r bg-bar dark:bg-bar-dark" style="width: ${(s.count / max * 100).toFixed(1)}%"></div>
+                        </div>
+                    </li>`).join('');
+            })
+            .catch(() => styles.innerHTML = '<li class="text-sm text-zinc-500 dark:text-zinc-400">Couldn\'t load styles right now.</li>');
     </script>
 </body>
 </html>

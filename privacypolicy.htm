@@ -1,53 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scheme-light dark:scheme-dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Cellar - Privacy Policy</title>
-    <link rel="icon" href="img/cellar-icon.png">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="img/cellar-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="app.css">
 </head>
-<body class="border-t-8 border-[#547799] bg-gray-50 text-gray-700">
-    <main class="mx-auto max-w-2xl space-y-6 px-4 py-10">
-        <a href="./" class="text-sm text-[#547799] hover:underline">&larr; Cellar</a>
-        <h1 class="text-3xl font-bold text-gray-900">Privacy Policy</h1>
-        <p class="text-sm text-gray-500">Last updated November 2026</p>
+<body class="bg-zinc-100 text-zinc-700 antialiased dark:bg-black dark:text-zinc-300">
+    <header class="sticky top-0 z-10 border-b border-black/5 bg-zinc-100/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70">
+        <div class="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
+            <a href="./" class="flex items-center gap-2.5 text-lg font-semibold text-zinc-900 dark:text-white"><img src="img/cellar-icon.svg" alt="" class="size-8">Cellar</a>
+            <button type="button" data-theme-toggle aria-label="Switch between light and dark mode" class="rounded-full p-2 text-zinc-500 hover:bg-black/5 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white">
+                <svg viewBox="0 0 24 24" class="size-5 dark:hidden" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg viewBox="0 0 24 24" class="hidden size-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M3.6 3.6 5 5M19 19l1.4 1.4M1.5 12h2M20.5 12h2M3.6 20.4 5 19M19 5l1.4-1.4"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl space-y-8 px-5 py-12">
+        <div>
+            <h1 class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">Privacy Policy</h1>
+            <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Last updated November 2026</p>
+        </div>
 
         <section class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">What we collect</h2>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">What we collect</h2>
             <ul class="list-disc space-y-1 pl-5">
-                <li><strong>Untappd account details</strong> when you sign in: username, name, avatar, location and an access token, so the app can search Untappd for you.</li>
-                <li><strong>Your Cellar data</strong>: beers, quantities, prices, dates, notes, sizes, photos, Collections and Wish List.</li>
-                <li><strong>Basic usage data</strong> when the app starts or resumes: a random device ID, platform, app version, device model and OS version.</li>
-                <li><strong>Server logs</strong> (such as IP address and requests) kept by our hosting provider to run and troubleshoot the service.</li>
+                <li><strong class="text-zinc-900 dark:text-white">Untappd account details</strong> when you sign in: username, name, avatar, location and an access token, so the app can search Untappd for you.</li>
+                <li><strong class="text-zinc-900 dark:text-white">Your Cellar data</strong>: beers, quantities, prices, dates, notes, sizes, photos, Collections and Wish List.</li>
+                <li><strong class="text-zinc-900 dark:text-white">Basic usage data</strong> when the app starts or resumes: a random device ID, platform, app version, device model and OS version.</li>
+                <li><strong class="text-zinc-900 dark:text-white">Server logs</strong> (such as IP address and requests) kept by our hosting provider to run and troubleshoot the service.</li>
             </ul>
         </section>
 
         <section class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">How we use it</h2>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">How we use it</h2>
             <p>Only to run Cellar: storing your inventory, showing it back to you, and understanding how the app is used so we can improve it. We don't show ads, and we don't sell or share your information with third parties.</p>
         </section>
 
         <section class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">Sharing</h2>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Sharing</h2>
             <p>When you share your Cellar or a Collection, anyone with the link can see those beers, notes and photos. Resetting your Cellar token in the app turns off old Cellar links.</p>
         </section>
 
         <section class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">Children</h2>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Children</h2>
             <p>Cellar is a beer app intended for adults of legal drinking age and is not directed at children under 13.</p>
         </section>
 
         <section id="delete-account" class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">Deleting your Cellar account</h2>
-            <p>Delete your account any time in the app from <strong>Menu &rarr; Delete Account</strong>.</p>
-            <p>Can't use the app? Email <a href="mailto:hi@getcellar.beer?subject=Delete%20my%20Cellar%20account" class="text-[#547799] hover:underline">hi@getcellar.beer</a> with your Untappd username and we'll delete your account within 30 days.</p>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Deleting your Cellar account</h2>
+            <p>Delete your account any time in the app from <strong class="text-zinc-900 dark:text-white">Menu &rarr; Delete Account</strong>.</p>
+            <p>Can't use the app? Email <a href="mailto:hi@getcellar.beer?subject=Delete%20my%20Cellar%20account" class="text-brand hover:underline dark:text-brand-light">hi@getcellar.beer</a> with your Untappd username and we'll delete your account within 30 days.</p>
             <p>Either way, this permanently removes your Cellar, Collections, Wish List, notes and photos. Basic usage data isn't linked to your account and isn't affected. Your Untappd account isn't affected either.</p>
         </section>
 
         <section class="space-y-2">
-            <h2 class="text-lg font-semibold text-gray-900">Contact</h2>
-            <p>Questions or help deleting your data: <a href="mailto:hi@getcellar.beer" class="text-[#547799] hover:underline">hi@getcellar.beer</a></p>
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Contact</h2>
+            <p>Questions or help deleting your data: <a href="mailto:hi@getcellar.beer" class="text-brand hover:underline dark:text-brand-light">hi@getcellar.beer</a></p>
         </section>
     </main>
 </body>

@@ -1,0 +1,13 @@
+/* Compiled to app.css by the pages workflow (see .github/workflows/pages.yml). */
+@import "tailwindcss";
+
+/* theme.js sets .dark from the system setting or the visitor's choice. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #3d6a9c;
+  --color-brand-light: #8fb8e8;
+  /* Chart bars: the brand hue, saturated enough to read as color at bar size. */
+  --color-bar: #3a70b0;
+  --color-bar-dark: #6a9fdd;
+}
