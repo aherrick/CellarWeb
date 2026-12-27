@@ -51,27 +51,37 @@
                  class="mx-auto w-72 rounded-[2.75rem] border-8 border-zinc-900 bg-zinc-900 shadow-2xl dark:border-zinc-800">
         </section>
 
-        <section class="mx-auto grid max-w-5xl gap-4 px-5 pb-16 sm:grid-cols-3">
-            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+        <section class="mx-auto grid max-w-5xl gap-4 px-5 pb-16 md:grid-cols-3">
+            <div class="flex min-w-0 flex-col rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
                 <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
                     <svg viewBox="0 0 200 200" class="size-7" fill="currentColor" aria-hidden="true"><path d="M42 36.7Q33 40 24 45Q13 51 13 67V112Q13 126 24 132Q33 136.8 42 140.1Z M57 32.3Q78 27.7 99 32.3V144.3Q78 148.7 57 144.3Z M114 36.7Q123 40 132 45Q143 51 143 67V112Q143 126 132 132Q123 136.8 114 140.1Z M37.8 144.5Q78 160.5 118.2 144.5L125 170Q126 176 120 176H109L105 170H51L47 176H36Q30 176 31 170Z M149 83H155V60H150Q144 60 144 54Q144 48 150 48H173Q179 48 179 54Q179 60 173 60H168V83Q185 83 185 99V114Q185 119 180 119H174Q169 119 169 114V104H149Z M177 125C174 132 162 143 177 146C192 143 180 132 177 125Z"/></svg>
                 </div>
                 <h2 class="mt-4 text-lg font-semibold">My Cellar</h2>
-                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Track every bottle and can with sizes, prices, dates, notes and photos. Sort it, share it or export it.</p>
+                <p class="mt-1 mb-auto text-zinc-600 dark:text-zinc-400">Track every bottle and can with sizes, prices, dates, notes and photos. Sort it, share it or export it.</p>
+                <img src="img/screenshots/beers.webp" width="760" height="403" loading="lazy" alt="Two beers in My Cellar, each with its label, style, strength, bottle size and count." class="mt-6 h-44 w-full rounded-2xl bg-black object-contain ring-1 ring-white/10">
             </div>
-            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+            <div class="flex min-w-0 flex-col rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
                 <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
                     <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M12 2 22 7 12 12 2 7z"/><path d="M2 12l2.5-1.25L12 14.5l7.5-3.75L22 12l-10 5z"/><path d="M2 17l2.5-1.25L12 19.5l7.5-3.75L22 17l-10 5z"/></svg>
                 </div>
                 <h2 class="mt-4 text-lg font-semibold">Collections</h2>
-                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Organize beers from your Cellar into Collections and share each one with its own link.</p>
+                <p class="mt-1 mb-auto text-zinc-600 dark:text-zinc-400">Organize beers from your Cellar into Collections and share each one with its own link.</p>
+                <div role="img" aria-label="Three Collections: Barrel-Aged Stouts, Lambics and For the Holidays." class="mt-6 flex h-44 flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-black p-3 text-white ring-1 ring-white/10">
+                    <div class="flex items-center gap-3 rounded-xl bg-[#1c1c1e] px-3 py-1.5 text-sm font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-light/20 text-brand-light"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M12 2 22 7 12 12 2 7zM2 12l2.5-1.250L12 14.500l7.500-3.750L22 12l-10 5zM2 17l2.500-1.250L12 19.500l7.500-3.750L22 17l-10 5z"/></svg></span><span class="truncate">Barrel-Aged Stouts</span><svg viewBox="0 0 16 16" class="ml-auto size-3 shrink-0 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 2 6 6-6 6"/></svg></div>
+                    <div class="flex items-center gap-3 rounded-xl bg-[#1c1c1e] px-3 py-1.5 text-sm font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-light/20 text-brand-light"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M12 2 22 7 12 12 2 7zM2 12l2.5-1.250L12 14.500l7.500-3.750L22 12l-10 5zM2 17l2.500-1.250L12 19.500l7.500-3.750L22 17l-10 5z"/></svg></span><span class="truncate">Lambics</span><svg viewBox="0 0 16 16" class="ml-auto size-3 shrink-0 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 2 6 6-6 6"/></svg></div>
+                    <div class="flex items-center gap-3 rounded-xl bg-[#1c1c1e] px-3 py-1.5 text-sm font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-light/20 text-brand-light"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M12 2 22 7 12 12 2 7zM2 12l2.5-1.250L12 14.500l7.500-3.750L22 12l-10 5zM2 17l2.500-1.250L12 19.500l7.500-3.750L22 17l-10 5z"/></svg></span><span class="truncate">For the Holidays</span><svg viewBox="0 0 16 16" class="ml-auto size-3 shrink-0 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 2 6 6-6 6"/></svg></div>
+                </div>
             </div>
-            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
+            <div class="flex min-w-0 flex-col rounded-3xl bg-white p-6 ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10">
                 <div class="grid size-11 place-items-center rounded-xl bg-brand/12 text-brand dark:bg-brand-light/15 dark:text-brand-light">
                     <svg viewBox="0 0 24 24" class="size-6" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3.1 4 7 4c2.2 0 3.7 1.1 5 2.9C13.3 5.1 14.8 4 17 4c3.9 0 6.1 4.1 4.6 7.7C19.5 16.4 12 21 12 21z"/></svg>
                 </div>
                 <h2 class="mt-4 text-lg font-semibold">Wish List</h2>
-                <p class="mt-1 text-zinc-600 dark:text-zinc-400">Search Untappd for the beers you're after, then move them to your Cellar once you find them.</p>
+                <p class="mt-1 mb-auto text-zinc-600 dark:text-zinc-400">Search Untappd for the beers you're after, then move them to your Cellar once you find them.</p>
+                <div role="img" aria-label="Two beers on a Wish List: Saison Dupont and Rochefort 10." class="mt-6 flex h-44 flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-black p-3 text-white ring-1 ring-white/10">
+                    <div class="flex items-center gap-3 rounded-xl bg-[#1c1c1e] p-3"><span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#2c2c2e] text-zinc-400"><svg viewBox="0 0 24 24" class="size-5" fill="currentColor" fill-rule="evenodd"><path d="M5 6h10v2h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-2v2H5zM15 10.500v5h1.500a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/></svg></span><div class="min-w-0"><div class="truncate text-sm font-semibold">Saison Dupont</div><div class="truncate text-xs text-zinc-400">Farmhouse Ale - Saison | 6.50%</div></div></div>
+                    <div class="flex items-center gap-3 rounded-xl bg-[#1c1c1e] p-3"><span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#2c2c2e] text-zinc-400"><svg viewBox="0 0 24 24" class="size-5" fill="currentColor" fill-rule="evenodd"><path d="M5 6h10v2h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-2v2H5zM15 10.500v5h1.500a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/></svg></span><div class="min-w-0"><div class="truncate text-sm font-semibold">Rochefort 10</div><div class="truncate text-xs text-zinc-400">Belgian Quadrupel | 11.30%</div></div></div>
+                </div>
             </div>
         </section>
 
