@@ -174,9 +174,10 @@
                 </li>`).join('');
         };
 
-        load(styles, 'GetBeerStyleCount', ranking);
-        load(breweries, 'GetBeerBreweryCount', ranking);
-        load(strengths, 'GetBeerAbvCount', histogram);
+        // One after another, quickest first: each shows sooner than if the database had to answer all three at once.
+        load(styles, 'GetBeerStyleCount', ranking)
+            .then(() => load(strengths, 'GetBeerAbvCount', histogram))
+            .then(() => load(breweries, 'GetBeerBreweryCount', ranking));
     </script>
 </body>
 </html>
