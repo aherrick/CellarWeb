@@ -85,11 +85,25 @@
             </div>
         </section>
 
-        <section class="mx-auto max-w-3xl px-5 pb-20">
-            <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8 dark:bg-zinc-900 dark:ring-white/10">
+        <section class="mx-auto grid max-w-5xl gap-4 px-5 pb-20 lg:grid-cols-2">
+            <div class="min-w-0 rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8 dark:bg-zinc-900 dark:ring-white/10">
                 <h2 class="text-xl font-semibold tracking-tight">Most-cellared styles</h2>
                 <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Beers in every Cellar, by style.</p>
                 <ol id="styles" class="mt-6 space-y-4">
+                    <li class="text-sm text-zinc-500 dark:text-zinc-400">Loading…</li>
+                </ol>
+            </div>
+            <div class="min-w-0 rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8 dark:bg-zinc-900 dark:ring-white/10">
+                <h2 class="text-xl font-semibold tracking-tight">Most-cellared breweries</h2>
+                <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Beers in every Cellar, by brewery.</p>
+                <ol id="breweries" class="mt-6 space-y-4">
+                    <li class="text-sm text-zinc-500 dark:text-zinc-400">Loading…</li>
+                </ol>
+            </div>
+            <div class="min-w-0 lg:col-span-2 rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8 dark:bg-zinc-900 dark:ring-white/10">
+                <h2 class="text-xl font-semibold tracking-tight">Cellared beers by strength</h2>
+                <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Beers in every Cellar, by ABV. <span id="strong"></span></p>
+                <ol id="strengths" class="mt-6 flex">
                     <li class="text-sm text-zinc-500 dark:text-zinc-400">Loading…</li>
                 </ol>
             </div>
@@ -113,23 +127,56 @@
     <script>
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-        fetch('https://cellarappapivnext.azurewebsites.net/api/cellar/GetBeerStyleCount')
-            .then(r => r.ok ? r.json() : Promise.reject())
-            .then(rows => {
-                const max = Math.max(...rows.map(s => s.count));
-                // Bars are decorative: each row's name and count are its text.
-                styles.innerHTML = rows.map(s => `
-                    <li>
-                        <div class="flex items-baseline justify-between gap-4 text-sm">
-                            <span class="truncate">${esc(s.style)}</span>
-                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">${s.count.toLocaleString()}</span>
+        // Fills a chart's list from the API.
+        const load = (list, endpoint, render) =>
+            fetch(`https://cellarappapivnext.azurewebsites.net/api/cellar/${endpoint}`)
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .then(rows => list.innerHTML = render(rows))
+                .catch(() => list.innerHTML = `<li class="text-sm text-zinc-500 dark:text-zinc-400">Couldn't load ${list.id} right now.</li>`);
+
+        const ranking = rows => {
+            const max = Math.max(...rows.map(r => r.count));
+            // Bars are decorative: each row's name and count are its text.
+            return rows.map(r => `
+                <li>
+                    <div class="flex items-baseline justify-between gap-4 text-sm">
+                        <span class="truncate">${esc(r.style ?? r.brewery)}</span>
+                        <span class="tabular-nums text-zinc-500 dark:text-zinc-400">${r.count.toLocaleString()}</span>
+                    </div>
+                    <div class="mt-1.5 h-2 rounded-r bg-zinc-100 dark:bg-white/10" aria-hidden="true">
+                        <div class="h-2 rounded-r bg-bar dark:bg-bar-dark" style="width: ${(r.count / max * 100).toFixed(1)}%"></div>
+                    </div>
+                </li>`).join('');
+        };
+
+        const histogram = rows => {
+            const beers = (from, to) => rows.reduce((sum, r) => r.abv >= from && r.abv < to ? sum + r.count : sum, 0);
+            // One column per percent, with the few beers at either end grouped together.
+            const columns = [
+                ['&lt;4%', beers(0, 4)],
+                ...Array.from({ length: 11 }, (_, i) => [`${i + 4}%`, beers(i + 4, i + 5)]),
+                ['15%+', beers(15, Infinity)]
+            ];
+            const max = Math.max(...columns.map(([, count]) => count));
+            strong.textContent = `${Math.round(beers(10, Infinity) / beers(0, Infinity) * 100)}% are 10% or stronger.`;
+            // Phones only have room for the tallest column's count, and no percent signs; screen readers get it all.
+            return columns.map(([label, count]) => `
+                <li class="min-w-0 flex-1 text-center text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <span class="sr-only">${label} ABV: ${count.toLocaleString()} beers</span>
+                    <div aria-hidden="true">
+                        <div class="flex h-48 items-end justify-center border-b border-black/10 pt-5 dark:border-white/10">
+                            <div class="relative mx-0.5 w-full max-w-6 rounded-t bg-bar dark:bg-bar-dark" style="height: ${(count / max * 100).toFixed(1)}%">
+                                <span class="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 ${count === max ? '' : 'max-sm:hidden'}">${count.toLocaleString()}</span>
+                            </div>
                         </div>
-                        <div class="mt-1.5 h-2 rounded-r bg-zinc-100 dark:bg-white/10" aria-hidden="true">
-                            <div class="h-2 rounded-r bg-bar dark:bg-bar-dark" style="width: ${(s.count / max * 100).toFixed(1)}%"></div>
-                        </div>
-                    </li>`).join('');
-            })
-            .catch(() => styles.innerHTML = '<li class="text-sm text-zinc-500 dark:text-zinc-400">Couldn\'t load styles right now.</li>');
+                        <div class="mt-2">${label.replace('%', '<span class="max-sm:hidden">%</span>')}</div>
+                    </div>
+                </li>`).join('');
+        };
+
+        load(styles, 'GetBeerStyleCount', ranking);
+        load(breweries, 'GetBeerBreweryCount', ranking);
+        load(strengths, 'GetBeerAbvCount', histogram);
     </script>
 </body>
 </html>
