@@ -110,21 +110,36 @@
         </section>
     </main>
 
-    <footer class="border-t border-black/5 dark:border-white/10">
-        <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+    <footer class="mx-auto max-w-5xl px-5 text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="flex flex-col items-center justify-between gap-4 pb-7 md:flex-row">
             <a href="https://untappd.com">
                 <img src="img/powered-by-untappd.png" alt="Powered by Untappd" class="h-8 dark:hidden">
                 <img src="img/powered-by-untappd-yellow.png" alt="Powered by Untappd" class="hidden h-8 dark:block">
             </a>
-            <p>Handcrafted with love over good beer by
-                <a href="https://x.com/andrew_herrick" class="text-brand hover:underline dark:text-brand-light">@andrew_herrick</a> &amp;
-                <a href="https://x.com/devkitt" class="text-brand hover:underline dark:text-brand-light">@devkitt</a></p>
-            <p><a href="mailto:hi@getcellar.beer" class="text-brand hover:underline dark:text-brand-light">hi@getcellar.beer</a> · <a href="privacypolicy.htm" class="text-brand hover:underline dark:text-brand-light">Privacy Policy</a></p>
-            <p class="max-w-md text-xs">Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+            <p class="max-w-md text-xs max-md:text-center md:text-right">Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+        </div>
+        <!-- The same footer as domicilecloud.solutions, in this site's colors. -->
+        <div class="flex flex-col items-center justify-between gap-4 border-t border-black/5 py-7 md:flex-row dark:border-white/10">
+            <div class="flex flex-col items-center gap-3 max-md:text-center md:flex-row">
+                <img src="https://domicilecloud.solutions/favicon.svg" alt="" class="size-9">
+                <div>
+                    <p><a href="https://domicilecloud.solutions/" target="_blank" rel="noopener" class="font-semibold text-zinc-900 hover:underline dark:text-zinc-100">Domicile Cloud Solutions LLC</a></p>
+                    <p>Built with ❤️ by
+                        <a href="https://x.com/andrew_herrick" target="_blank" rel="noopener" class="text-brand hover:underline dark:text-brand-light">@andrew_herrick</a> &amp;
+                        <a href="https://x.com/devkitt" target="_blank" rel="noopener" class="text-brand hover:underline dark:text-brand-light">@devkitt</a></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="mailto:hi@getcellar.beer" class="hover:text-zinc-900 dark:hover:text-white">hi@getcellar.beer</a>
+                <a href="privacypolicy.htm" class="hover:text-zinc-900 dark:hover:text-white">Privacy</a>
+                <span>© <span class="year">2027</span></span>
+            </div>
         </div>
     </footer>
 
     <script>
+        document.querySelector('.year').textContent = new Date().getFullYear();
+
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
         // Fills a chart's list from the API.
